@@ -122,9 +122,10 @@ if [[ -z "${EARTHDATA_TOKEN}" ]]; then
   exit 1
 fi
 
-OUTPUT_PATH="output/${BASENAME}.tif"
-DATA_DIR="output/data"
-mkdir -p "${DATA_DIR}"
+WORK_DIR="$(pwd)"
+OUTPUT_PATH="${WORK_DIR}/output/${BASENAME}.tif"
+DATA_DIR="${WORK_DIR}/data"
+mkdir -p "${WORK_DIR}/output" "${DATA_DIR}"
 
 ARGS=(
   --bbox "${BBOX}"
